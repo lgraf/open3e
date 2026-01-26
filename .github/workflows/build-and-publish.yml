@@ -60,10 +60,15 @@ jobs:
               print(f"Provided release version {release_version} is not equal to project version {project_version}, aborting release ...")
               sys.exit(1)
 
-  run-tests:
+  unit-test:
     needs: pre-release
 
     uses: ./.github/workflows/test.yml
+
+  integration-test:
+    needs: unit-test
+
+    uses: ./.github/workflows/integration-test.yml
 
   python-build:
     runs-on: ubuntu-latest
@@ -73,7 +78,7 @@ jobs:
 
     needs:
       - pre-release
-      - run-tests
+      - integration-test
 
     steps:
       - name: Checkout code for building python distributions

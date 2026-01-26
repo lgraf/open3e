@@ -9,6 +9,7 @@ on:
     branches:
       - develop
       - master
+  workflow_call:
   workflow_dispatch:
 
 jobs:
