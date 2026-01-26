@@ -9,6 +9,11 @@ on:
         description: 'Release version (e.g. 1.2.3)'
         required: true
         type: string
+      pypi_publish:
+        description: 'Publish to PyPI (optional)'
+        required: false
+        type: boolean
+        default: false
 
 env:
   DOCKER_REGISTRY: ghcr.io
@@ -104,6 +109,7 @@ jobs:
           path: dist/
 
   pypi-publish:
+    if: ${{ github.event.inputs.pypi_publish == 'true' }}
     runs-on: ubuntu-latest
 
     permissions:
