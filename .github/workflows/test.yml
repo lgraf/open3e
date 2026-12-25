@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
       max-parallel: 4
     name: Python ${{ matrix.python-version }}
     steps:
@@ -38,7 +38,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.13"]
+        python-version: ["3.13", "3.14", "3.15"]
       max-parallel: 1
     name: Python ${{ matrix.python-version }} - editable install
     steps:
@@ -59,7 +59,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.12", "3.14"]
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
       max-parallel: 2
     name: Python ${{ matrix.python-version }} - plain install, no extras
     steps:
