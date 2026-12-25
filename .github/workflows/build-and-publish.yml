@@ -14,6 +14,11 @@ on:
         required: false
         type: boolean
         default: false
+      gh_release:
+        description: 'Create GitHub Releases (optional)'
+        required: false
+        type: boolean
+        default: false
 
 env:
   DOCKER_REGISTRY: ghcr.io
@@ -198,6 +203,7 @@ jobs:
           push-to-registry: true
 
   github-release:
+    if: ${{ github.event.inputs.gh_release == 'true' }}
     runs-on: ubuntu-latest
 
     needs:
